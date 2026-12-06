@@ -1,0 +1,32 @@
+{
+  "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
+  "components": [
+    {"bom-ref": "lib-crypto", "type": "library", "name": "internal-crypto-lib", "properties": [{"name": "exposure", "value": "internal"}]},
+    {"bom-ref": "app-payments", "type": "application", "name": "payments-api",
+     "properties": [{"name": "exposure", "value": "internet"}, {"name": "data:shelf-life-years", "value": "10"}]},
+    {"bom-ref": "app-records", "type": "application", "name": "patient-records",
+     "properties": [{"name": "exposure", "value": "partner"}, {"name": "data:shelf-life-years", "value": "25"}]},
+    {"bom-ref": "app-build", "type": "application", "name": "release-signing",
+     "properties": [{"name": "data:shelf-life-years", "value": "1"}]},
+    {"bom-ref": "app-new", "type": "application", "name": "new-service"},
+    {"bom-ref": "alg-rsa", "type": "cryptographic-asset", "name": "RSA-2048",
+     "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"primitive": "pke", "nistQuantumSecurityLevel": 0}}},
+    {"bom-ref": "alg-ecdh", "type": "cryptographic-asset", "name": "ECDH",
+     "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"primitive": "key-agree", "curve": "secp256r1", "nistQuantumSecurityLevel": 0}}},
+    {"bom-ref": "alg-ecdsa", "type": "cryptographic-asset", "name": "ECDSA",
+     "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"primitive": "signature", "curve": "secp256r1", "nistQuantumSecurityLevel": 0}}},
+    {"bom-ref": "proto-tls", "type": "cryptographic-asset", "name": "TLS 1.2",
+     "cryptoProperties": {"assetType": "protocol", "protocolProperties": {"type": "tls", "cipherSuites": [{"name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"}]}}},
+    {"bom-ref": "alg-mlkem", "type": "cryptographic-asset", "name": "ML-KEM-768",
+     "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"primitive": "kem", "nistQuantumSecurityLevel": 3}}},
+    {"bom-ref": "alg-sha1", "type": "cryptographic-asset", "name": "SHA-1",
+     "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"primitive": "hash"}}}
+  ],
+  "dependencies": [
+    {"ref": "lib-crypto", "dependsOn": ["alg-rsa", "alg-ecdh"]},
+    {"ref": "app-payments", "dependsOn": ["lib-crypto", "proto-tls", "alg-ecdh"]},
+    {"ref": "app-records", "dependsOn": ["lib-crypto", "alg-rsa", "alg-sha1"]},
+    {"ref": "app-build", "dependsOn": ["alg-ecdsa"]},
+    {"ref": "app-new", "dependsOn": ["alg-mlkem"]}
+  ]
+}
