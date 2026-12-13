@@ -10,6 +10,12 @@ cbom-roadmap cbom.json --format markdown > roadmap.md
 cbom-roadmap cbom.json --format json --effort my-effort.json
 ```
 
+## Install
+
+```bash
+pip install "git+https://github.com/devsoniclk/cbom-roadmap.git"
+```
+
 ## How it works
 
 * **Classify** each cryptographic asset as quantum vulnerable (RSA, elliptic curve, finite-field Diffie-Hellman), hybrid, PQ safe (ML-KEM, ML-DSA, SLH-DSA, FN-DSA, LMS, XMSS) or classically weak (SHA-1, DES, RC4, MD5), using names, curves, cipher suites and `nistQuantumSecurityLevel`.
